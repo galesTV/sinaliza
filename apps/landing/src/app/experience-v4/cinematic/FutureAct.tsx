@@ -170,7 +170,7 @@ function Constellation() {
 
 export function FutureAct() {
   return (
-    <section className="v4c-future" aria-labelledby="v4c-act5-title">
+    <section id="futuro" className="v4c-future" aria-labelledby="v4c-act5-title">
       <div className="v4c-future-scene v4c-future-width">
         <header className="v4c-future-intro">
           <p className="v4c-eyebrow" data-v4c-reveal="eyebrow">Ato 5 · O Futuro</p>
@@ -186,7 +186,7 @@ export function FutureAct() {
         <Constellation />
       </div>
 
-      <div className="v4c-future-invite v4c-future-width">
+      <div id="encerramento" className="v4c-future-invite v4c-future-width">
         <div>
           <h3 data-v4c-reveal="title">Dê o primeiro passo.</h3>
           <p className="v4c-future-copy" data-v4c-reveal="copy">

@@ -58,10 +58,10 @@ function ProductShot({
 
 export function LearningAct() {
   return (
-    <section className="v4c-learning" aria-labelledby="v4c-act3-title">
+    <section id="plataforma" className="v4c-learning" aria-labelledby="v4c-act3-title">
       <div className="v4c-learning-inner">
         <article className="v4c-learning-dashboard" data-v4c-reveal="rule">
-          <header className="v4c-learning-opening">
+          <header id="alfabeto" className="v4c-learning-opening">
             <div>
               <p className="v4c-eyebrow" data-v4c-reveal="eyebrow">Ato 3 · O Aprendizado</p>
               <h2 id="v4c-act3-title" className="v4c-learning-title" data-v4c-reveal="title">
@@ -76,7 +76,7 @@ export function LearningAct() {
           <ProductShot shot="dashboard">Início da PWA · Modo convidado</ProductShot>
         </article>
 
-        <article className="v4c-learning-moment v4c-learning-modules" data-v4c-reveal="rule">
+        <article id="jornada" className="v4c-learning-moment v4c-learning-modules" data-v4c-reveal="rule">
           <header className="v4c-learning-intro">
             <p className="v4c-eyebrow" data-v4c-reveal="eyebrow">Trilhas e módulos</p>
             <h3 className="v4c-learning-heading" data-v4c-reveal="title">Um caminho para aprender.</h3>

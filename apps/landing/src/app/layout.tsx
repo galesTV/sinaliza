@@ -15,7 +15,7 @@ const sora = Sora({
 const siteTitle = "Sinaliza — Aprenda Libras, pratique e evolua";
 
 const siteDescription =
-  "Descubra uma nova forma de aprender Língua Brasileira de Sinais. Estude o alfabeto, explore vocabulário e desenvolva sua prática com uma experiência visual e interativa.";
+  "Conheça o Sinaliza, plataforma de aprendizagem de Libras em desenvolvimento. Explore a versão inicial, as lições visuais e o laboratório experimental de mãos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sinaliza-eta.vercel.app"),
@@ -24,9 +24,11 @@ export const metadata: Metadata = {
     template: "%s | Sinaliza",
   },
   description: siteDescription,
+  alternates: { canonical: "/" },
   applicationName: "Sinaliza",
   creator: "Sinaliza",
   openGraph: {
+    url: "/",
     title: siteTitle,
     description: siteDescription,
     siteName: "Sinaliza",
