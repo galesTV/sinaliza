@@ -115,9 +115,10 @@ export function CinematicHero({
       return;
     }
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = motionPreference.matches;
     const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const debug = new URLSearchParams(window.location.search).has("debug");
+    const debug = process.env.NODE_ENV === "development" && new URLSearchParams(window.location.search).has("debug");
     const hudPanel = hudPanelRef.current;
     const hud = hudRef.current;
     if (hudPanel) hudPanel.hidden = !debug;
@@ -136,11 +137,12 @@ export function CinematicHero({
     root.dataset.mode = reducedMotion ? "reduced" : "live";
     // Fragment navigation may still be heading for the static layout's
     // offset, so land on the target once the pinned layout applies.
+    let anchorFrame = 0;
     if (!reducedMotion && anchor) {
       const land = () =>
         anchor.scrollIntoView({ block: "start", behavior: "instant" });
       land();
-      window.requestAnimationFrame(land);
+      anchorFrame = window.requestAnimationFrame(land);
     }
 
     const scene = new THREE.Scene();
@@ -156,6 +158,7 @@ export function CinematicHero({
     const pmrem = new THREE.PMREMGenerator(renderer);
     const environment = new RoomEnvironment();
     const environmentTexture = pmrem.fromScene(environment, 0.04).texture;
+    environment.dispose();
     scene.environment = environmentTexture;
 
     let hand: CinematicHand | null = null;
@@ -307,7 +310,7 @@ export function CinematicHero({
       host.style.visibility = paused ? "hidden" : "";
       renderer.domElement.style.visibility = paused ? "hidden" : "";
       if (paused) {
-        if (!reducedMotion && !playingPractice) current = target = 2;
+        if (!document.hidden && !reducedMotion && !playingPractice) current = target = 2;
         writeHud();
       }
     };
@@ -329,7 +332,8 @@ export function CinematicHero({
       if (playingPractice && !scenePaused) {
         resetPractice();
       }
-      if (pastScene()) return null;
+      const outsideHero = pastScene();
+      if (outsideHero && !reducedMotion) return null;
       if (playingPractice) {
         playingPractice = false;
         canvasHost = host;
@@ -337,12 +341,11 @@ export function CinematicHero({
         current = 2;
         resize();
       }
-      return readTarget();
+      return outsideHero ? null : readTarget();
     };
 
     const render = () => {
-      if (!hand) return;
-      if (scenePaused) return;
+      if (!hand || scenePaused || document.hidden) return;
       const start = performance.now();
       hand.update(current, layout, camera, viewWidth, viewHeight, posePlayer.pose, tilt.x, tilt.y);
       renderer.render(scene, camera);
@@ -355,7 +358,7 @@ export function CinematicHero({
 
     // No animation loop between scenes.
     const schedule = () => {
-      if (disposed || frame || !running) return;
+      if (disposed || frame || !running || document.hidden) return;
       lastTime = performance.now();
       lastAnimatedFrame = null;
       frame = window.requestAnimationFrame(tick);
@@ -505,10 +508,10 @@ export function CinematicHero({
     const onVisibilityChange = () => {
       if (!document.hidden) {
         resumeScene();
-      } else if (playingPractice) {
+      } else {
         window.cancelAnimationFrame(frame);
         frame = 0;
-        resetPractice();
+        if (playingPractice) resetPractice();
         setScenePaused(true);
       }
     };
@@ -521,7 +524,7 @@ export function CinematicHero({
       else schedule();
     });
     resizeObserver.observe(host);
-    if (practiceHost && !reducedMotion) resizeObserver.observe(practiceHost);
+    if (practiceHost) resizeObserver.observe(practiceHost);
     resize();
 
     const onContextLost = (event: Event) => {
@@ -576,10 +579,32 @@ export function CinematicHero({
       }
     };
     const reducedObserver = new ResizeObserver(reducedResize);
-    if (reducedMotion) reducedObserver.observe(host);
+    reducedObserver.observe(host);
+
+    const onMotionChange = () => {
+      reducedMotion = motionPreference.matches;
+      if (root.dataset.canvas === "failed") return;
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      resetPractice();
+      root.dataset.mode = reducedMotion ? "reduced" : "live";
+      const progress = selectScene(readPractice()?.progress ?? null, true);
+      current = target = progress ?? readTarget();
+      root.style.setProperty("--v4c-p", String(Math.min(1, current)));
+      setScenePaused(progress === null || document.hidden);
+      running = !!hand && !reducedMotion;
+      practiceHost?.toggleAttribute("data-ready", running);
+      if (actions) actions.hidden = !running;
+      resize();
+      render();
+      if (running) schedule();
+    };
+    motionPreference.addEventListener("change", onMotionChange);
 
     return () => {
       disposed = true;
+      motionPreference.removeEventListener("change", onMotionChange);
+      window.cancelAnimationFrame(anchorFrame);
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onWindowResize);
@@ -621,7 +646,7 @@ export function CinematicHero({
           <div ref={hostRef} className="v4c-canvasHost" />
         </div>
 
-        <section className="v4c-stage" ref={stageRef} aria-labelledby="v4c-title">
+        <section id="inicio" className="v4c-stage" ref={stageRef} aria-labelledby="v4c-title">
           <div className="v4c-viewport">{children}</div>
         </section>
 
