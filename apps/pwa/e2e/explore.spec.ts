@@ -81,12 +81,42 @@ test.describe("explorar — descoberta cultural", () => {
     }
   });
 
-  test("keeps Explore out of the main navigation while the launch gate is closed", async ({ page }) => {
+  test("keeps main navigation consistent on cultural detail routes for the active launch gate", async ({ page }) => {
+    const launchOpen = process.env.SINALIZA_EXPLORE_LAUNCHED === "true";
+
+    for (const path of [
+      "/explorar/biblioteca/literatura-em-libras",
+      "/explorar/biblioteca/contacao-de-historias",
+    ]) {
+      await page.goto(path);
+      const visibleNavs = await page.locator('nav[aria-label="Navegação principal"]').evaluateAll((navs) =>
+        navs
+          .map((nav) => {
+            const rect = nav.getBoundingClientRect();
+            const visible = rect.width > 0 && rect.height > 0 && getComputedStyle(nav).display !== "none";
+            return {
+              visible,
+              text: nav.textContent ?? "",
+              current: nav.querySelector('[aria-current="page"]')?.textContent ?? "",
+            };
+          })
+          .filter((nav) => nav.visible),
+      );
+
+      expect(visibleNavs).toHaveLength(1);
+      expect(visibleNavs[0].text.includes("Explorar")).toBe(launchOpen);
+      if (launchOpen) expect(visibleNavs[0].current).toContain("Explorar");
+    }
+  });
+
+  test("matches Explore navigation visibility to the active launch gate on the home page", async ({ page }) => {
     await page.goto("/");
     const navTexts = await page
       .locator('nav[aria-label="Navegação principal"]')
       .allInnerTexts();
-    expect(navTexts.join("\n")).not.toContain("Explorar");
+    expect(navTexts.join("\n").includes("Explorar")).toBe(
+      process.env.SINALIZA_EXPLORE_LAUNCHED === "true",
+    );
   });
 
   test("preserves the existing pedagogical journey", async ({ page }) => {

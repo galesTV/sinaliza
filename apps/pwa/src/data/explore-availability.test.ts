@@ -39,9 +39,9 @@ describe("explore navigation availability", () => {
     expect(isExploreNavigationAvailable()).toBe(false);
   });
 
-  it("opens with explicit authorization and at least one publishable record", () => {
+  it("opens with explicit authorization and the two publishable records", () => {
     process.env.SINALIZA_EXPLORE_LAUNCHED = "true";
-    mocks.publicEntries = [{ id: "public-fixture" }];
+    mocks.publicEntries = [{ id: "public-fixture-1" }, { id: "public-fixture-2" }];
     expect(isExploreNavigationAvailable()).toBe(true);
   });
 });
