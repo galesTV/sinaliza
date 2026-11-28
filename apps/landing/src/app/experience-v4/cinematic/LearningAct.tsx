@@ -2,12 +2,13 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import "./LearningAct.css";
 
+// Guest-mode captures from PWA release candidate 8d75c6dee632a011e555d41148c9351045a60385 (dark theme).
 const shots = {
   dashboard: {
     width: 1620,
     height: 1011,
     mobileHeight: 1700,
-    alt: "Tela inicial da PWA no modo convidado, com o primeiro passo pelo alfabeto manual e o acesso às trilhas.",
+    alt: "Tela inicial da PWA no modo convidado, com os acessos à experiência guiada e às trilhas.",
   },
   modules: {
     width: 1275,
@@ -69,8 +70,8 @@ export function LearningAct() {
               </h2>
             </div>
             <p className="v4c-learning-copy" data-v4c-reveal="copy">
-              Na tela inicial do Sinaliza, você encontra por onde começar:
-              pelo alfabeto manual ou explorando as trilhas.
+              Na tela inicial, você pode experimentar uma atividade guiada
+              ou explorar as trilhas em preparação. A demonstração não registra progresso de aprendizagem.
             </p>
           </header>
           <ProductShot shot="dashboard">Início da PWA · Modo convidado</ProductShot>

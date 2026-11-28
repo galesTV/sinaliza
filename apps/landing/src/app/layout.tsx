@@ -15,7 +15,7 @@ const sora = Sora({
 const siteTitle = "Sinaliza — Aprenda Libras, pratique e evolua";
 
 const siteDescription =
-  "Conheça o Sinaliza, plataforma de aprendizagem de Libras em desenvolvimento. Explore a versão inicial, as lições visuais e o laboratório experimental de mãos.";
+  "Conheça o Sinaliza, plataforma de aprendizagem de Libras em desenvolvimento. Conheça as trilhas em preparação, a experiência guiada e o laboratório experimental de mãos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sinaliza-eta.vercel.app"),

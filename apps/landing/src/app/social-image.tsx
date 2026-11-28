@@ -142,7 +142,7 @@ export function createSocialImage() {
           lineHeight: 1.5,
         }}
       >
-        Explore o alfabeto, descubra vocabulário e desenvolva sua prática.
+        Explore as trilhas em preparação e experimente a demonstração guiada.
       </div>
 
       <div
