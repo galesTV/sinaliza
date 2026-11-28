@@ -1,10 +1,14 @@
+"use client";
+
 import Image from "next/image";
 
+import { PWA_URL } from "../../lib/site";
+
 const navigation = [
-  { label: "O projeto", href: "#projeto" },
-  { label: "Como funciona", href: "#jornada" },
-  { label: "Tecnologia", href: "#tecnologia" },
-  { label: "Demonstração", href: "#demonstracao" },
+  { label: "A conexão", href: "#v4c-act2-title" },
+  { label: "O aprendizado", href: "#v4c-act3-title" },
+  { label: "A prática", href: "#v4c-act4-title" },
+  { label: "O futuro", href: "#v4c-act5-title" },
 ];
 
 export function Navbar() {
@@ -14,7 +18,7 @@ export function Navbar() {
         Pular para o conteúdo principal
       </a>
 
-      <header className="site-header">
+      <header className="site-header cinematic-header">
         <div className="site-header-inner">
           <a
             href="#inicio"
@@ -39,27 +43,55 @@ export function Navbar() {
             ))}
           </nav>
 
-          <a href="#demonstracao" className="nav-cta">
-            Veja a demonstração
+          <a
+            href={PWA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-cta"
+          >
+            Experimentar
             <span aria-hidden="true">↗</span>
           </a>
 
-          <details className="mobile-nav">
-            <summary aria-label="Abrir menu de navegação">
+          <details
+            className="mobile-nav"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || !event.currentTarget.open) return;
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }}
+          >
+            <summary aria-label="Menu de navegação">
               <span />
               <span />
               <span />
             </summary>
 
-            <nav aria-label="Navegação mobile">
+            <nav
+              aria-label="Navegação mobile"
+              onClick={(event) => {
+                if (event.target instanceof Element && event.target.closest("a")) {
+                  const menu = event.currentTarget.closest("details");
+                  if (menu) menu.open = false;
+                }
+              }}
+            >
               {navigation.map((item) => (
                 <a key={item.href} href={item.href}>
                   {item.label}
                 </a>
               ))}
 
-              <a href="#demonstracao" className="mobile-nav-cta">
-                Veja a demonstração ↗
+              <a
+                href={PWA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mobile-nav-cta"
+              >
+                Experimentar o Sinaliza ↗
               </a>
             </nav>
           </details>
