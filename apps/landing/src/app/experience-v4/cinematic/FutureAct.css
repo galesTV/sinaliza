@@ -399,3 +399,8 @@
   3% { opacity: .58; }
   15% { opacity: 0; transform: scale(1.23); }
 }
+
+/* Keep the invitation readable as soon as keyboard focus reaches its action. */
+.v4c-page .v4c-future-invite:focus-within [data-v4c-reveal][data-v4c-reveal-state] {
+  animation: none;
+}
