@@ -4,21 +4,20 @@
  * deletes only caches under the "sinaliza-" prefix from older versions.
  *
  * Navigation model (verified against Next.js 16.4.5):
- * - Document navigations are NetworkFirst so a deploy always wins online.
+ * - Document navigations are network-only online and never enter Cache
+ *   Storage. Offline navigations receive the self-contained offline fallback
+ *   instead of a stale HTML shell whose versioned CSS/JS may be missing.
  * - RSC and prefetch requests carry router-state headers and must never be
  *   intercepted: the same URL returns different Flight payloads per client
- *   state, so URL-keyed caching would serve wrong trees. Left untouched, a
- *   failed RSC request makes the App Router fall back to a full document
- *   navigation, which the pages cache can then satisfy offline.
+ *   state, so URL-keyed caching would serve wrong trees.
  * - No skipWaiting()/clients.claim(): an open tab keeps its SW and caches
  *   until it closes, so a new worker never controls an old-build page.
  */
 
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE_PREFIX = "sinaliza-";
 
 const CRITICAL_CACHE = `sinaliza-critical-${VERSION}`;
-const PAGES_CACHE = `sinaliza-pages-${VERSION}`;
 const STATIC_CACHE = `sinaliza-static-${VERSION}`;
 const MEDIA_CACHE = `sinaliza-media-${VERSION}`;
 const BRAND_CACHE = `sinaliza-brand-${VERSION}`;
@@ -26,7 +25,6 @@ const MEDIAPIPE_CACHE = `sinaliza-mediapipe-${VERSION}`;
 
 const KNOWN_CACHES = [
   CRITICAL_CACHE,
-  PAGES_CACHE,
   STATIC_CACHE,
   MEDIA_CACHE,
   BRAND_CACHE,
@@ -48,7 +46,6 @@ const AUTHENTICATED_PREFIXES = [
 
 const OFFLINE_URL = "/offline.html";
 
-const PAGES_LIMIT = 50;
 const MEDIA_LIMIT = 64;
 const BRAND_LIMIT = 30;
 // Entry-count cap, not a byte budget: the self-hosted MediaPipe set is
@@ -66,8 +63,6 @@ const CRITICAL_ASSETS = [
 ];
 
 // Best-effort: one failure must not abort installation.
-const CORE_ROUTES = ["/", "/trilhas", "/trilhas/alfabeto", "/trilhas/vocabulario"];
-const CORE_URLS = new Set(CORE_ROUTES.map((route) => self.location.origin + route));
 const CORE_BRAND_ASSETS = [
   "/brand/sinaliza-icone-pwa.svg",
   "/brand/sinaliza-horizontal.svg",
@@ -80,17 +75,17 @@ const CORE_BRAND_ASSETS = [
 const MEDIAPIPE_PREFIX = "/mediapipe/";
 
 // Shared store predicate: every strategy validates status, response type
-// (basic for same-origin, cors allowed only where opted in) and the
-// Cache-Control directives that actually forbid storing the response.
-function isStorable(response, { cors = false } = {}) {
+// (basic for same-origin, cors allowed only where opted in), content type and
+// the Cache-Control directives that actually forbid storing the response.
+// Documents are excluded by default so the generic resource path cannot
+// reintroduce HTML caching; offline.html is the single explicit exception.
+function isStorable(response, { cors = false, allowDocument = false } = {}) {
   if (!response || !response.ok) return false;
   if (response.type !== "basic" && !(cors && response.type === "cors")) return false;
+  const contentType = response.headers.get("content-type") || "";
+  if (!allowDocument && /text\/html/i.test(contentType)) return false;
   const cacheControl = response.headers.get("cache-control") || "";
   return !/no-store|private/i.test(cacheControl);
-}
-
-function isCacheableDocument(response) {
-  return isStorable(response);
 }
 
 async function trimCache(cacheName, limit, exempt = new Set()) {
@@ -102,36 +97,26 @@ async function trimCache(cacheName, limit, exempt = new Set()) {
   }
 }
 
-// Cache writes must never break serving: every put/trim below absorbs
-// quota/storage failures so a full disk never breaks the online path.
-async function networkFirst(request) {
-  const cache = await caches.open(PAGES_CACHE);
-  let response;
+// Document navigations never enter Cache Storage. Legitimate HTTP responses,
+// including 404s, pass through unchanged; only an actual network failure uses
+// the offline fallback.
+async function networkOnlyWithOfflineFallback(request) {
   try {
-    response = await fetch(request);
+    return await fetch(request);
   } catch {
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
     const fallback = await caches.match(OFFLINE_URL);
     return fallback || Response.error();
   }
-  if (isCacheableDocument(response)) {
-    try {
-      await cache.put(request, response.clone());
-      await trimCache(PAGES_CACHE, PAGES_LIMIT, CORE_URLS);
-    } catch {
-      console.warn("[sinaliza-sw] page cache write skipped:", request.url);
-    }
-  }
-  return response;
 }
 
-async function cacheFirst(request, cacheName, limit) {
+// Cache writes must never break serving: every put/trim below absorbs
+// quota/storage failures so a full disk never breaks the online path.
+async function cacheFirst(request, cacheName, limit, options = {}) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   if (cached) return cached;
   const response = await fetch(request);
-  if (isStorable(response, { cors: true })) {
+  if (isStorable(response, { cors: true, ...options })) {
     try {
       await cache.put(request, response.clone());
       if (limit) await trimCache(cacheName, limit);
@@ -171,16 +156,13 @@ self.addEventListener("install", (event) => {
       const critical = await caches.open(CRITICAL_CACHE);
       await critical.addAll(CRITICAL_ASSETS);
 
-      const pages = await caches.open(PAGES_CACHE);
       const brand = await caches.open(BRAND_CACHE);
-      const results = await Promise.allSettled([
-        ...CORE_ROUTES.map((url) => pages.add(url)),
-        ...CORE_BRAND_ASSETS.map((url) => brand.add(url)),
-      ]);
+      const results = await Promise.allSettled(
+        CORE_BRAND_ASSETS.map((url) => brand.add(url)),
+      );
       results.forEach((result, index) => {
         if (result.status === "rejected") {
-          const url = [...CORE_ROUTES, ...CORE_BRAND_ASSETS][index];
-          console.warn("[sinaliza-sw] precache skipped:", url);
+          console.warn("[sinaliza-sw] precache skipped:", CORE_BRAND_ASSETS[index]);
         }
       });
     })(),
@@ -225,12 +207,12 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request));
+    event.respondWith(networkOnlyWithOfflineFallback(request));
     return;
   }
 
   if (url.pathname === OFFLINE_URL) {
-    event.respondWith(cacheFirst(request, CRITICAL_CACHE));
+    event.respondWith(cacheFirst(request, CRITICAL_CACHE, undefined, { allowDocument: true }));
     return;
   }
 
