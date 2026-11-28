@@ -61,5 +61,5 @@ export function CinematicReveals({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <main ref={mainRef} className="v4c-page">{children}</main>;
+  return <main id="conteudo" tabIndex={-1} ref={mainRef} className="v4c-page">{children}</main>;
 }

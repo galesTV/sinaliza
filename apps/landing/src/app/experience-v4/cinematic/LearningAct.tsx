@@ -2,12 +2,13 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import "./LearningAct.css";
 
+// Guest-mode captures from PWA release candidate 8d75c6dee632a011e555d41148c9351045a60385 (dark theme).
 const shots = {
   dashboard: {
     width: 1620,
     height: 1011,
     mobileHeight: 1700,
-    alt: "Tela inicial da PWA no modo convidado, com o primeiro passo pelo alfabeto manual e o acesso às trilhas.",
+    alt: "Tela inicial da PWA no modo convidado, com os acessos à experiência guiada e às trilhas.",
   },
   modules: {
     width: 1275,
@@ -58,10 +59,10 @@ function ProductShot({
 
 export function LearningAct() {
   return (
-    <section className="v4c-learning" aria-labelledby="v4c-act3-title">
+    <section id="plataforma" className="v4c-learning" aria-labelledby="v4c-act3-title">
       <div className="v4c-learning-inner">
         <article className="v4c-learning-dashboard" data-v4c-reveal="rule">
-          <header className="v4c-learning-opening">
+          <header id="alfabeto" className="v4c-learning-opening">
             <div>
               <p className="v4c-eyebrow" data-v4c-reveal="eyebrow">Ato 3 · O Aprendizado</p>
               <h2 id="v4c-act3-title" className="v4c-learning-title" data-v4c-reveal="title">
@@ -69,14 +70,14 @@ export function LearningAct() {
               </h2>
             </div>
             <p className="v4c-learning-copy" data-v4c-reveal="copy">
-              Na tela inicial do Sinaliza, você encontra por onde começar:
-              pelo alfabeto manual ou explorando as trilhas.
+              Na tela inicial, você pode experimentar uma atividade guiada
+              ou explorar as trilhas em preparação. A demonstração não registra progresso de aprendizagem.
             </p>
           </header>
           <ProductShot shot="dashboard">Início da PWA · Modo convidado</ProductShot>
         </article>
 
-        <article className="v4c-learning-moment v4c-learning-modules" data-v4c-reveal="rule">
+        <article id="jornada" className="v4c-learning-moment v4c-learning-modules" data-v4c-reveal="rule">
           <header className="v4c-learning-intro">
             <p className="v4c-eyebrow" data-v4c-reveal="eyebrow">Trilhas e módulos</p>
             <h3 className="v4c-learning-heading" data-v4c-reveal="title">Um caminho para aprender.</h3>

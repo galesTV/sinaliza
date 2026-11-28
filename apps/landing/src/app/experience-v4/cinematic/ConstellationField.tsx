@@ -20,7 +20,6 @@ export function ConstellationField({ children }: { children: ReactNode }) {
     ) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let intersecting = false;
 
     const clearMotion = () => {
       delete field.dataset.formation;
@@ -44,17 +43,16 @@ export function ConstellationField({ children }: { children: ReactNode }) {
         pauseMotion();
         return;
       }
-      if (!intersecting && phase === "waiting") return;
 
       const { top, height, bottom } = stars.getBoundingClientRect();
       const viewportHeight = document.documentElement.clientHeight;
       // Rearm only after the artwork is well below the viewport, back toward Act 4.
       if (top >= viewportHeight + Math.min(180, height * 0.45)) {
-        field.dataset.formation = "waiting";
+        if (phase !== "waiting") field.dataset.formation = "waiting";
         delete field.dataset.ambient;
         return;
       }
-      if (!intersecting || top >= viewportHeight || bottom <= 0) {
+      if (top >= viewportHeight || bottom <= 0) {
         pauseMotion();
         return;
       }
@@ -66,9 +64,12 @@ export function ConstellationField({ children }: { children: ReactNode }) {
       if (phase === "waiting") {
         const visibleHeight = Math.min(bottom, viewportHeight) - Math.max(top, 0);
         const sufficientlyVisible = visibleHeight >= Math.min(height, viewportHeight) * START_VISIBILITY;
-        const revealing = stars.dataset.v4cRevealState === "pending" ||
-          stars.getAnimations().some(({ playState }) => playState === "running" || playState === "paused");
-        if (!sufficientlyVisible || revealing) return;
+        if (!sufficientlyVisible) return;
+        // A fragment jump can expose the whole SVG before the reveal observer delivers.
+        if (stars.dataset.v4cRevealState === "pending") {
+          stars.dataset.v4cRevealState = "playing";
+        }
+        if (stars.getAnimations().some(({ playState }) => playState === "running" || playState === "paused")) return;
       }
 
       if (phase !== "running") field.dataset.formation = "running";
@@ -80,16 +81,14 @@ export function ConstellationField({ children }: { children: ReactNode }) {
         field.dataset.formation = "complete";
         syncMotion();
       } else if (event.target === stars) {
+        delete stars.dataset.v4cRevealState;
         syncMotion();
       }
     };
     const onAnimationCancel = (event: AnimationEvent) => {
       if (event.target === stars) syncMotion();
     };
-    const intersection = new IntersectionObserver(([entry]) => {
-      intersecting = entry.isIntersecting;
-      syncMotion();
-    }, { threshold: [0, START_VISIBILITY] });
+    const intersection = new IntersectionObserver(syncMotion, { threshold: [0, START_VISIBILITY] });
     const size = new ResizeObserver(syncMotion);
     const reveal = new MutationObserver(syncMotion);
 

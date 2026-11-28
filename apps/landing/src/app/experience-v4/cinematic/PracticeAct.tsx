@@ -1,3 +1,4 @@
+import { PWA_LAB_URL } from "../../lib/site";
 import Image from "next/image";
 import "./PracticeAct.css";
 
@@ -5,7 +6,7 @@ export const PRACTICE_CANVAS_ID = "v4c-practice-canvas";
 
 export function PracticeAct() {
   return (
-    <section className="v4c-practice" aria-labelledby="v4c-act4-title">
+    <section id="tecnologia" className="v4c-practice" aria-labelledby="v4c-act4-title">
       <div className="v4c-practice-inner">
         <div className="v4c-practice-opening">
           <header>
@@ -51,12 +52,12 @@ export function PracticeAct() {
           </div>
         </div>
 
-        <div className="v4c-practice-lab">
+        <div id="demonstracao" className="v4c-practice-lab">
           <header>
             <p className="v4c-eyebrow" data-v4c-reveal="eyebrow">Experimentação</p>
             <h3 className="v4c-practice-heading" data-v4c-reveal="title">Observe. Experimente. Pratique.</h3>
             <p className="v4c-practice-copy" data-v4c-reveal="copy">
-              O laboratório experimental permite acompanhar pontos de referência
+              O <a className="v4c-lab-link" href={PWA_LAB_URL}>laboratório experimental</a> permite acompanhar pontos de referência
               da mão em tempo real e explorar como a visão computacional pode
               apoiar experiências de aprendizagem.
             </p>

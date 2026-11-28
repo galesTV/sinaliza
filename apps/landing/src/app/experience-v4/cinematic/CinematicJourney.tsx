@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { Navbar } from "../../components/layout/Navbar";
 import "../Cinematic.css";
 import { CinematicHero } from "../CinematicHero";
 import { CinematicReveals } from "./CinematicReveals";
@@ -7,14 +6,7 @@ import { LearningAct } from "./LearningAct";
 import { PracticeAct, PRACTICE_CANVAS_ID } from "./PracticeAct";
 import { CinematicFooter, FutureAct } from "./FutureAct";
 
-export const metadata: Metadata = {
-  title: "Sinaliza — V4 cinematic experience",
-  description:
-    "Experiência cinematográfica do Sinaliza: O Gesto, A Conexão, O Aprendizado, A Prática e O Futuro.",
-  robots: { index: false, follow: false },
-};
-
-function CinematicJourney() {
+function Acts() {
   return (
     <CinematicReveals>
       {/* The poster starts hidden so the live intro never flashes the formed
@@ -29,7 +21,7 @@ function CinematicJourney() {
         practiceCanvasId={PRACTICE_CANVAS_ID}
         connection={
           <div className="v4c-actInner">
-            <header className="v4c-actIntro">
+            <header id="projeto" className="v4c-actIntro">
               <p className="v4c-eyebrow" data-v4c-reveal="eyebrow">Ato 2 · A Conexão</p>
               <h2 id="v4c-act2-title" className="v4c-actTitle" data-v4c-reveal="title">
                 Uma língua.{" "}
@@ -44,7 +36,7 @@ function CinematicJourney() {
               </p>
             </header>
 
-            <div className="v4c-actBlock" data-v4c-reveal="rule">
+            <div id="proposta" className="v4c-actBlock" data-v4c-reveal="rule">
               <h3 className="v4c-actHeading" data-v4c-reveal="title">Começar nem sempre é simples.</h3>
               <p className="v4c-actText" data-v4c-reveal="copy">
                 Quem quer aprender nem sempre encontra por onde começar, um
@@ -76,18 +68,6 @@ function CinematicJourney() {
           </div>
         }
       >
-        <header className="v4c-bar">
-          <Image
-            src="/brand/sinaliza-horizontal.svg"
-            alt="Sinaliza"
-            width={240}
-            height={72}
-            priority
-            className="v4c-wordmark"
-          />
-          <span className="v4c-barNote">Estudo V4 · hero cinematográfico</span>
-        </header>
-
         <div className="v4c-birth">
           <p className="v4c-birthLine">Tudo começa em um gesto.</p>
           <p className="v4c-cue">
@@ -133,10 +113,11 @@ function CinematicJourney() {
   );
 }
 
-export default function Page() {
+export function CinematicJourney() {
   return (
     <>
-      <CinematicJourney />
+      <Navbar />
+      <Acts />
       <CinematicFooter />
     </>
   );
