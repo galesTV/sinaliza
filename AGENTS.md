@@ -69,7 +69,6 @@ Verified against `apps/landing/package.json` (November 2026):
 | UI | React | 19.3.0 |
 | Language | TypeScript (strict) | ^5 |
 | Styling | Tailwind CSS via `@tailwindcss/turbopack` | ^4 |
-| Animation | Motion | ^14.12.0 |
 | 3D | Three.js | ^0.187.0 |
 | Lint | ESLint + eslint-config-next | ^9 |
 | Package manager | npm (package-lock.json committed) | — |
