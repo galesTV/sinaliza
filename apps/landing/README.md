@@ -10,7 +10,6 @@ Aplicação web responsável pela apresentação do projeto Sinaliza, uma plataf
 - [React](https://react.dev/) — biblioteca de interface.
 - [TypeScript](https://www.typescriptlang.org/) — tipagem estática.
 - [Tailwind CSS](https://tailwindcss.com/) — estilização.
-- [Motion](https://motion.dev/) — animações e transições.
 - [Three.js](https://threejs.org/) — experiências e elementos visuais 3D.
 
 ## 📋 Pré-requisitos
@@ -50,9 +49,13 @@ A aplicação atualiza automaticamente conforme os arquivos são modificados.
 ```text
 landing/
 ├── public/
-│   └── videos/
+│   ├── brand/              # Assets oficiais da marca
+│   ├── experience-v4/      # Imagens e modelo 3D da experiência ativa
+│   └── videos/             # Vídeo histórico da prova de conceito
 ├── src/
 │   └── app/
+│       ├── components/     # Navbar ativa
+│       └── experience-v4/  # Implementação cinematográfica atual
 ├── package.json
 ├── package-lock.json
 └── README.md
