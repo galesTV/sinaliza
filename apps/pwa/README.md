@@ -214,7 +214,28 @@ SINALIZA_EXPLORE_LAUNCHED=true npm run build
 npx playwright test --config=playwright.production.config.ts
 ```
 
-O próprio config inicia `npm run start` na porta `3101` com `SINALIZA_EXPLORE_LAUNCHED` removido do ambiente do servidor. Este harness não faz parte de `npm run test` nem de `npm run test:e2e`; ele é intencionalmente manual e depende do artifact prebuilt gerado no primeiro comando.
+O próprio config inicia `npm run start` na porta `3101` com `SINALIZA_EXPLORE_LAUNCHED` removido do ambiente de shell do servidor. Essa remoção não impede que o Next.js carregue a variável de arquivos de ambiente do projeto. Em runtime de produção, as fontes aplicáveis incluem `.env.production.local`, `.env.local`, `.env.production` e `.env`; variáveis já presentes no processo continuam tendo precedência.
+
+Para que o teste reproduza a separação build-time/runtime pretendida, `SINALIZA_EXPLORE_LAUNCHED` precisa estar ausente de todas essas fontes de runtime. Defini-la como `false` ou como string vazia não equivale a ausência: a variável continua definida para o processo. A atribuição `SINALIZA_EXPLORE_LAUNCHED=true npm run build` é necessária apenas no build e não deve ser repetida no runtime testado.
+
+Uma forma segura e reproduzível é executar o harness em uma cópia isolada do aplicativo, sem copiar arquivos `.env*` reais. A partir da raiz do repositório:
+
+```bash
+rsync -a --delete \
+  --exclude node_modules \
+  --exclude .next \
+  --include '.env.example' \
+  --exclude '.env*' \
+  apps/pwa/ /tmp/sinaliza-pwa-prebuilt-regression/
+cd /tmp/sinaliza-pwa-prebuilt-regression
+npm ci
+SINALIZA_EXPLORE_LAUNCHED=true npm run build
+npx playwright test --config=playwright.production.config.ts
+```
+
+Se o cenário exigir variáveis de um ambiente de teste, crie nessa cópia um `.env.local` somente com os valores necessários e omita a linha `SINALIZA_EXPLORE_LAUNCHED`; não use credenciais de produção e não remova arquivos de ambiente completos do checkout real.
+
+Este harness não faz parte de `npm run test` nem de `npm run test:e2e`; ele é intencionalmente manual e depende do artifact prebuilt gerado no comando de build.
 
 ## Documentação relacionada
 
