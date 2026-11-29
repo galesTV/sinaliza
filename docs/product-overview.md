@@ -8,7 +8,9 @@ A proposta combina conteúdos educacionais estruturados, atividades de aprendiza
 
 O projeto busca aproximar educação, tecnologia e inclusão, utilizando recursos digitais para incentivar o contato com a língua e a prática do que foi aprendido.
 
-A tecnologia é uma ferramenta de apoio: ela não substitui a interação humana, o contato com pessoas surdas ou a vivência cultural da comunidade surda.
+A tecnologia é uma ferramenta de apoio: ela não substitui a interação humana, o contato com pessoas surdas, professores, intérpretes ou a vivência cultural da comunidade surda.
+
+O Sinaliza é uma **plataforma de aprendizagem**, não um tradutor de Libras nem um sistema de reconhecimento linguístico.
 
 ## 2. Problema
 
@@ -26,7 +28,7 @@ Desenvolver uma plataforma de aprendizagem de Libras que permita ao estudante:
 - Aprender por meio de conteúdos visuais e organizados.
 - Praticar o conhecimento adquirido com atividades interativas.
 - Acompanhar sua evolução ao longo do aprendizado.
-- Experimentar recursos tecnológicos que possam oferecer feedback durante a prática.
+- Experimentar recursos tecnológicos que possam oferecer apoio visual durante a prática.
 
 ## 4. Público-alvo
 
@@ -36,7 +38,7 @@ A plataforma pretende atender estudantes sem conhecimento prévio ou com conheci
 
 ## 5. Proposta de valor
 
-O Sinaliza pretende integrar três dimensões:
+O Sinaliza integra três dimensões:
 
 ### Aprender
 
@@ -50,75 +52,81 @@ Oferecer exercícios e atividades contextualizadas para reforçar o conhecimento
 
 Incentivar a continuidade do aprendizado por meio do acompanhamento de progresso e de elementos de gamificação.
 
-A visão computacional poderá complementar essas experiências, oferecendo recursos experimentais de análise de características das mãos durante atividades práticas.
+A visão computacional é investigada como complemento experimental dessas experiências, oferecendo visualização e análise geométrica de características das mãos durante atividades práticas.
 
-## 6. Escopo inicial
+## 6. Estado atual da release
 
-O escopo inicial está concentrado em dois conjuntos de conteúdo:
+A release atual do HackBrasil 2026 é composta por duas aplicações publicadas:
+
+- **Landing cinematográfica:** [https://sinaliza-eta.vercel.app/](https://sinaliza-eta.vercel.app/)
+- **PWA de aprendizagem:** [https://sinaliza-pwa.vercel.app/](https://sinaliza-pwa.vercel.app/)
+
+| Área | Estado atual |
+| --- | --- |
+| Estrutura de trilhas | Implementada para alfabeto manual e vocabulário básico |
+| Conteúdo pedagógico oficial | Em preparação e validação; ainda não há lições oficiais publicadas |
+| Demonstração guiada | Disponível como demonstração do formato de aprendizagem, sem progresso pedagógico oficial |
+| Autenticação e conta | Implementadas com Supabase |
+| Modo visitante | Disponível sem credenciais, com progresso local no navegador |
+| Persistência de progresso | Infraestrutura implementada com Supabase e RLS; ainda sem lições oficiais publicadas para gerar progresso por conclusão |
+| Laboratório de visão computacional | Disponível como recurso experimental no navegador |
+| Biblioteca Cultural | Dois registros documentais publicados por governança documental |
+| PWA instalável | Implementado e publicado |
+| Offline | Fallback de indisponibilidade de conexão, sem aprendizagem offline completa |
+| Reconhecimento linguístico de Libras | Não implementado |
+
+A publicação documental da Biblioteca Cultural não implica validação por especialistas, aprovação institucional externa ou validação pedagógica dos conteúdos das trilhas.
+
+## 7. Escopo inicial
+
+O escopo pedagógico inicial está concentrado em dois conjuntos de conteúdo:
 
 - **Alfabeto manual:** aprendizagem das letras representadas pelo alfabeto manual de Libras.
 - **Vocabulário básico:** introdução a sinais de uso cotidiano, organizados por temas e contextos.
 
-A experiência deverá priorizar a compreensão e a prática gradual, evitando apresentar o aprendizado de uma língua como simples memorização de gestos.
+A experiência prioriza compreensão e prática gradual, evitando apresentar o aprendizado de uma língua como simples memorização de gestos.
 
-## 7. Funcionalidades
+Nesta release, a estrutura de módulos e lições já está implementada. Os conteúdos oficiais permanecem em preparação, revisão e validação antes da publicação pedagógica.
 
-### 7.1. Experiências previstas
+## 8. Experiências disponíveis
 
-| Funcionalidade | Descrição | Situação |
-|---|---|---|
-| Conteúdos educacionais | Lições visuais e organizadas em etapas | Planejada |
-| Alfabeto manual | Aprendizagem das letras | Planejada |
-| Vocabulário básico | Aprendizagem de sinais por temas | Planejada |
-| Exercícios interativos | Atividades para reforçar o conteúdo | Planejada |
-| Prática com câmera | Experiências de prática com apoio da câmera | Em investigação |
-| Feedback visual | Análise experimental de características das mãos | Em investigação |
-| Acompanhamento de progresso | Registro da evolução do estudante | Planejada |
-| Gamificação | Recursos para incentivar a continuidade | Planejada |
+### 8.1. Trilhas
 
-### 7.2. O que já foi desenvolvido
+A área de trilhas apresenta a organização prevista de módulos e lições para alfabeto manual e vocabulário básico. O status dos conteúdos é comunicado de forma explícita quando ainda estão em preparação ou validação.
 
-- Identidade visual inicial do Sinaliza.
-- Landing page responsiva de apresentação do projeto.
-- Demonstração em vídeo de uma prova de conceito independente de visão computacional.
-- Experimento em Python com MediaPipe e OpenCV para detecção de mãos, extração de landmarks e cálculo de características geométricas selecionadas.
+### 8.2. Demonstração guiada
 
-A landing page está publicada em:
+A demonstração guiada apresenta o formato de aprendizagem proposto, com etapas e exercícios ilustrativos. Ela é navegável, mas não é uma lição pedagógica oficial e não registra progresso oficial.
 
-https://sinaliza-eta.vercel.app/
+### 8.3. Laboratórios
 
-### 7.3. O que ainda não está implementado
+Os laboratórios reúnem demonstrações técnicas, ferramentas de revisão e experimentos de interface. Eles são intencionais para avaliação e desenvolvimento, mas não devem ser confundidos com a experiência pedagógica oficial publicada.
 
-A plataforma de aprendizagem ainda está em desenvolvimento.
+### 8.4. Biblioteca Cultural
 
-A prova de conceito de visão computacional é um experimento independente e não está integrada à landing page ou a uma plataforma de aprendizagem.
+A Biblioteca Cultural publica registros culturais sob governança editorial. Nesta release há dois registros documentais publicados: Literatura em Libras e Contação de Histórias.
 
-O experimento atual não realiza reconhecimento completo de sinais, tradução automática de Libras ou avaliação de fluência.
+### 8.5. Conta e progresso
 
-## 8. Visão computacional
+A autenticação e a área de conta estão implementadas. O modo visitante permite uso sem credenciais, com armazenamento local. Para usuários autenticados, existe base de persistência com Supabase e regras de RLS. Como ainda não há lições oficiais publicadas, o produto não apresenta progresso pedagógico oficial por conclusão nesta release.
 
-A visão computacional é uma das possibilidades tecnológicas de diferenciação do Sinaliza.
+## 9. Visão computacional
 
-A proposta é investigar como características visuais das mãos podem apoiar atividades práticas de aprendizagem, por exemplo, oferecendo indicações sobre aspectos específicos de uma configuração manual.
+A visão computacional é uma possibilidade tecnológica de diferenciação do Sinaliza e atualmente está disponível como experimento no navegador.
 
-A experimentação começou com uma prova de conceito em Python, utilizando:
+A investigação começou com uma prova de conceito independente em Python, utilizando MediaPipe Hand Landmarker, OpenCV, landmarks das mãos e medidas geométricas normalizadas. Essa PoC orientou a investigação técnica, mas não era integrada à plataforma.
 
-- MediaPipe Hand Landmarker.
-- OpenCV.
-- Landmarks das mãos.
-- Medidas geométricas e proporções normalizadas.
+Na release atual, o laboratório do PWA usa MediaPipe no navegador para detectar e visualizar pontos de referência das mãos localmente. O processamento da câmera ocorre no navegador e não envia vídeo para um backend de reconhecimento.
 
-A evolução desse experimento deverá considerar a complexidade dos sinais, a variação natural entre pessoas, o posicionamento das mãos e outros fatores relevantes para uma análise confiável.
+O experimento não realiza reconhecimento completo de sinais, tradução automática de Libras, avaliação de fluência ou validação linguística. Uma eventual funcionalidade educacional baseada nesse recurso depende de validações técnicas, pedagógicas e linguísticas.
 
-Qualquer funcionalidade de feedback deverá ser validada antes de ser apresentada como recurso educacional confiável.
-
-## 9. Princípios do produto
+## 10. Princípios do produto
 
 O desenvolvimento do Sinaliza deverá respeitar os seguintes princípios:
 
 ### Acessibilidade
 
-A experiência deve considerar diferentes necessidades de aprendizagem e priorizar uma interface clara, compreensível e acessível.
+A experiência deve considerar diferentes necessidades de aprendizagem e priorizar uma interface clara, compreensível e acessível. A experiência educacional não deve depender de acesso à câmera.
 
 ### Respeito linguístico e cultural
 
@@ -130,26 +138,37 @@ Recursos tecnológicos devem complementar a aprendizagem, sem substituir profess
 
 ### Transparência
 
-O projeto deve comunicar claramente o que está implementado, o que está em desenvolvimento e o que ainda é experimental.
+O projeto deve comunicar claramente o que está implementado, o que está em desenvolvimento, o que está em validação e o que ainda é experimental.
 
 ### Aprendizagem progressiva
 
 Os conteúdos e atividades devem acompanhar a evolução do estudante, evitando exigir conhecimentos que ainda não foram apresentados.
 
-## 10. Roadmap do produto
+### Governança editorial
 
-O desenvolvimento está organizado em etapas evolutivas:
+Conteúdos pedagógicos e culturais devem preservar rastreabilidade, direitos de uso, revisão e validação antes da publicação oficial correspondente.
 
-1. **Apresentação do projeto:** definição da proposta, identidade visual e publicação da landing page.
-2. **Estrutura de aprendizagem:** definição da organização dos conteúdos e da experiência do estudante.
-3. **Conteúdo inicial:** desenvolvimento das lições do alfabeto manual e do vocabulário básico.
-4. **Prática:** implementação de exercícios e atividades interativas.
-5. **Experimentação tecnológica:** evolução da PoC de visão computacional e investigação de possíveis integrações.
-6. **Progressão:** implementação de acompanhamento de progresso e recursos de gamificação.
+## 11. Roadmap do produto
 
-As etapas poderão ser ajustadas conforme validações técnicas, educacionais e de experiência do usuário.
+Etapas já realizadas nesta release:
 
-## 11. Indicadores de sucesso
+1. **Apresentação do projeto:** identidade visual e publicação da landing cinematográfica.
+2. **Estrutura de aprendizagem:** implementação da organização de trilhas, módulos e lições.
+3. **Plataforma instalável:** publicação do PWA com autenticação, modo visitante e fallback offline.
+4. **Demonstração e laboratórios:** disponibilização da experiência guiada demonstrativa, ferramentas de revisão e laboratório experimental de mãos.
+5. **Biblioteca Cultural:** publicação controlada dos dois primeiros registros documentais.
+6. **Persistência:** implementação da base inicial de autenticação, perfis e completions no Supabase.
+
+Evoluções futuras, sem prazo prometido:
+
+1. Validação e publicação gradual dos conteúdos pedagógicos oficiais.
+2. Ampliação do alfabeto manual e do vocabulário básico.
+3. Evolução responsável da prática com visão computacional.
+4. Expansão da Biblioteca Cultural com governança editorial.
+5. Evolução do acompanhamento de progresso e da gamificação.
+6. Aprimoramento de acessibilidade, experiência mobile e suporte offline.
+
+## 12. Indicadores de sucesso
 
 A evolução do produto poderá ser acompanhada por indicadores como:
 
@@ -159,9 +178,9 @@ A evolução do produto poderá ser acompanhada por indicadores como:
 - Facilidade de navegação e compreensão dos conteúdos.
 - Qualidade e confiabilidade dos recursos experimentais de feedback.
 
-Os indicadores deverão ser definidos e medidos quando as funcionalidades correspondentes estiverem implementadas. Não existem resultados quantitativos validados neste estágio.
+Os indicadores deverão ser definidos e medidos quando as funcionalidades correspondentes estiverem publicadas. Não existem resultados quantitativos validados de aprendizagem neste estágio.
 
-## 12. Considerações finais
+## 13. Considerações finais
 
 O Sinaliza busca utilizar tecnologia para ampliar as oportunidades de aprendizagem de Libras, combinando educação, prática e experimentação.
 

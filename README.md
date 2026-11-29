@@ -117,7 +117,7 @@ flowchart LR
 
 | Camada | Tecnologias e responsabilidades |
 | --- | --- |
-| Landing | Next.js 16.4.5, React 19.3.0, TypeScript, Tailwind CSS 4, Motion e Three.js |
+| Landing | Next.js 16.4.5, React 19.3.0, TypeScript, Tailwind CSS 4 e Three.js |
 | PWA | Next.js 16.4.5, React 19.3.0, TypeScript, Tailwind CSS 4, Vitest e Playwright |
 | Backend e dados | Supabase Auth, PostgreSQL, Row Level Security e migrações versionadas |
 | Visão computacional | MediaPipe Tasks Vision executado localmente no navegador |
@@ -337,7 +337,7 @@ Documentos de visão de produto mais antigos podem preservar o estado do projeto
 
 Projeto desenvolvido por [galesTV](https://github.com/galesTV).
 
-O Sinaliza utiliza tecnologias e recursos de código aberto, incluindo Next.js, React, Tailwind CSS, Three.js, Motion, Supabase, MediaPipe, Vitest e Playwright, cada um sujeito às suas próprias licenças e termos.
+O Sinaliza utiliza tecnologias e recursos de código aberto, incluindo Next.js, React, Tailwind CSS, Three.js, Supabase, MediaPipe, Vitest e Playwright, cada um sujeito às suas próprias licenças e termos.
 
 Este repositório permanece publicamente acessível para avaliação. Os jurados do HackBrasil estão expressamente autorizados a acessar, ler, clonar, executar e testar o código-fonte para fins de avaliação da competição.
 
