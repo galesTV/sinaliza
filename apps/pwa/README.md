@@ -218,20 +218,25 @@ O próprio config inicia `npm run start` na porta `3101` com `SINALIZA_EXPLORE_L
 
 Para que o teste reproduza a separação build-time/runtime pretendida, `SINALIZA_EXPLORE_LAUNCHED` precisa estar ausente de todas essas fontes de runtime. Defini-la como `false` ou como string vazia não equivale a ausência: a variável continua definida para o processo. A atribuição `SINALIZA_EXPLORE_LAUNCHED=true npm run build` é necessária apenas no build e não deve ser repetida no runtime testado.
 
-Uma forma segura e reproduzível é executar o harness em uma cópia isolada do aplicativo, sem copiar arquivos `.env*` reais. A partir da raiz do repositório:
+Uma forma segura e reproduzível é executar o harness em uma cópia isolada do aplicativo, criada em um diretório temporário novo e exclusivo para cada execução. Requisitos do exemplo: shell compatível com `sh`/`bash`, `mktemp`, `rsync`, Node.js e npm compatíveis com o projeto, `npx` e o browser Chromium do Playwright já instalado — se necessário, execute `npx playwright install chromium` antes dos testes. Não reutilize diretórios de execuções anteriores.
+
+A partir da raiz do repositório:
 
 ```bash
-rsync -a --delete \
+workdir="$(mktemp -d /tmp/sinaliza-pwa-prebuilt-regression.XXXXXX)"
+rsync -a \
   --exclude node_modules \
   --exclude .next \
   --include '.env.example' \
   --exclude '.env*' \
-  apps/pwa/ /tmp/sinaliza-pwa-prebuilt-regression/
-cd /tmp/sinaliza-pwa-prebuilt-regression
+  apps/pwa/ "$workdir"/
+cd "$workdir"
 npm ci
 SINALIZA_EXPLORE_LAUNCHED=true npm run build
 npx playwright test --config=playwright.production.config.ts
 ```
+
+O `mktemp -d` cria um destino novo a cada execução, evitando `.env*` residuais de rodadas anteriores. O `rsync` preserva `.env.example`, mas exclui arquivos de ambiente reais. Como nenhum `.env*` aplicável ao runtime existe na cópia e o harness já inicia o servidor com `env -u SINALIZA_EXPLORE_LAUNCHED`, a flag fica efetivamente ausente no runtime testado. A variável aparece somente no comando de build, onde é necessária. O exemplo não remove o diretório temporário ao final; inspecione-o e descarte-o manualmente quando apropriado, confirmando antes o caminho exato criado pelo `mktemp`.
 
 Se o cenário exigir variáveis de um ambiente de teste, crie nessa cópia um `.env.local` somente com os valores necessários e omita a linha `SINALIZA_EXPLORE_LAUNCHED`; não use credenciais de produção e não remova arquivos de ambiente completos do checkout real.
 
