@@ -222,7 +222,7 @@ The Libras alphabet is presented as a **visual catalog of specimens** — consis
 
 ## 6. Motion
 
-**Default implementation:** CSS transitions for routine UI feedback; the `motion` package (Motion for React — the stack's animation library, already used in `apps/landing`) is the sanctioned choice for JS-driven animation and is added to `apps/pwa` when a component first needs it — it is not yet a PWA dependency. Motion tier: **Subtle (2/10)** — choreography with intent, never scroll spectacle.
+**Default implementation:** CSS transitions for routine UI feedback; the `motion` package (Motion for React) is the sanctioned choice for JS-driven animation and is added to `apps/pwa` when a component first needs it — it is not yet a PWA dependency. Motion tier: **Subtle (2/10)** — choreography with intent, never scroll spectacle.
 
 - **Purposeful transitions:** 150–300ms, `ease-out` on entry; animate `transform`/`opacity` only.
 - **Feedback motion:** success = brief settle (scale 1→1.0 or a single node pulse); error = short attention nudge; loading = skeleton or one restrained ambient loop — never spinners-on-spinners.
