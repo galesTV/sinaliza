@@ -218,25 +218,60 @@ O próprio config inicia `npm run start` na porta `3101` com `SINALIZA_EXPLORE_L
 
 Para que o teste reproduza a separação build-time/runtime pretendida, `SINALIZA_EXPLORE_LAUNCHED` precisa estar ausente de todas essas fontes de runtime. Defini-la como `false` ou como string vazia não equivale a ausência: a variável continua definida para o processo. A atribuição `SINALIZA_EXPLORE_LAUNCHED=true npm run build` é necessária apenas no build e não deve ser repetida no runtime testado.
 
-Uma forma segura e reproduzível é executar o harness em uma cópia isolada do aplicativo, criada em um diretório temporário novo e exclusivo para cada execução. Requisitos do exemplo: shell compatível com `sh`/`bash`, `mktemp`, `rsync`, Node.js e npm compatíveis com o projeto, `npx` e o browser Chromium do Playwright já instalado — se necessário, execute `npx playwright install chromium` antes dos testes. Não reutilize diretórios de execuções anteriores.
+Uma forma segura e reproduzível é executar o harness em uma cópia isolada do aplicativo, criada em um diretório temporário novo e exclusivo para cada execução. Requisitos do exemplo: shell compatível com `sh`/`bash`, `mktemp`, `rsync`, `env`, Node.js e npm compatíveis com o projeto, `npx` e o browser Chromium do Playwright já instalado — se necessário, execute `npx playwright install chromium` antes dos testes. Não reutilize diretórios de execuções anteriores.
 
-A partir da raiz do repositório:
+Execute o bloco abaixo a partir da raiz do repositório. Ele roda em subshell para que uma falha não encerre o shell interativo; `set -eu` reduz continuações implícitas, e as operações críticas também têm guardas explícitas:
 
 ```bash
-workdir="$(mktemp -d /tmp/sinaliza-pwa-prebuilt-regression.XXXXXX)"
-rsync -a \
-  --exclude node_modules \
-  --exclude .next \
-  --include '.env.example' \
-  --exclude '.env*' \
-  apps/pwa/ "$workdir"/
-cd "$workdir"
-npm ci
-SINALIZA_EXPLORE_LAUNCHED=true npm run build
-npx playwright test --config=playwright.production.config.ts
+(
+  set -eu
+
+  fail() {
+    printf 'Erro: %s\n' "$1" >&2
+    exit 1
+  }
+
+  for tool in mktemp rsync node npm npx env; do
+    command -v "$tool" >/dev/null 2>&1 || fail "ferramenta necessária não encontrada: $tool"
+  done
+
+  source_dir="apps/pwa"
+  [ -d "$source_dir" ] || fail "execute este bloco a partir da raiz do repositório; diretório não encontrado: $source_dir"
+  [ -f "$source_dir/package.json" ] || fail "origem inválida: $source_dir/package.json não existe"
+  [ -f "$source_dir/package-lock.json" ] || fail "origem inválida: $source_dir/package-lock.json não existe"
+  [ -f "$source_dir/playwright.production.config.ts" ] || fail "origem inválida: $source_dir/playwright.production.config.ts não existe"
+  [ -f "$source_dir/e2e-prod/explore-navigation.spec.ts" ] || fail "origem inválida: $source_dir/e2e-prod/explore-navigation.spec.ts não existe"
+
+  if ! workdir="$(mktemp -d /tmp/sinaliza-pwa-prebuilt-regression.XXXXXX)"; then
+    fail "não foi possível criar o diretório temporário"
+  fi
+  [ -n "$workdir" ] || fail "mktemp retornou um caminho vazio"
+  case "$workdir" in
+    /tmp/sinaliza-pwa-prebuilt-regression.*) ;;
+    *) fail "diretório temporário inesperado: $workdir" ;;
+  esac
+  [ -d "$workdir" ] || fail "o diretório temporário não existe: $workdir"
+  workdir_real="$(cd "$workdir" && pwd -P)" || fail "não foi possível validar o diretório temporário"
+
+  printf 'Workspace isolado: %s\n' "$workdir"
+
+  rsync -a \
+    --exclude node_modules \
+    --exclude .next \
+    --include '.env.example' \
+    --exclude '.env*' \
+    "$source_dir"/ "$workdir"/ || fail "falha ao copiar o aplicativo para o workspace isolado"
+
+  cd "$workdir" || fail "falha ao entrar no workspace isolado"
+  [ "$(pwd -P)" = "$workdir_real" ] || fail "o diretório atual não corresponde ao workspace validado"
+
+  npm ci || fail "falha na instalação das dependências"
+  SINALIZA_EXPLORE_LAUNCHED=true npm run build || fail "falha no build de produção"
+  env -u SINALIZA_EXPLORE_LAUNCHED npx playwright test --config=playwright.production.config.ts || fail "o harness de regressão falhou"
+)
 ```
 
-O `mktemp -d` cria um destino novo a cada execução, evitando `.env*` residuais de rodadas anteriores. O `rsync` preserva `.env.example`, mas exclui arquivos de ambiente reais. Como nenhum `.env*` aplicável ao runtime existe na cópia e o harness já inicia o servidor com `env -u SINALIZA_EXPLORE_LAUNCHED`, a flag fica efetivamente ausente no runtime testado. A variável aparece somente no comando de build, onde é necessária. O exemplo não remove o diretório temporário ao final; inspecione-o e descarte-o manualmente quando apropriado, confirmando antes o caminho exato criado pelo `mktemp`.
+O `mktemp -d` cria um destino novo a cada execução, evitando `.env*` residuais de rodadas anteriores. O prefixo, a existência e o diretório de trabalho resultante são validados antes da cópia e depois do `cd`. O `rsync` preserva `.env.example`, mas exclui arquivos de ambiente reais. Como nenhum `.env*` aplicável ao runtime existe na cópia e tanto o harness quanto o servidor são executados sem `SINALIZA_EXPLORE_LAUNCHED`, a flag fica efetivamente ausente no runtime testado. A variável aparece somente no comando de build, onde é necessária. O exemplo não remove o diretório temporário ao final; inspecione-o e descarte-o manualmente quando apropriado, confirmando antes o caminho exato criado pelo `mktemp`.
 
 Se o cenário exigir variáveis de um ambiente de teste, crie nessa cópia um `.env.local` somente com os valores necessários e omita a linha `SINALIZA_EXPLORE_LAUNCHED`; não use credenciais de produção e não remova arquivos de ambiente completos do checkout real.
 
