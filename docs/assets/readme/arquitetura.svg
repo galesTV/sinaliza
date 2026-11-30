@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="474" viewBox="0 0 440 474" role="img" aria-labelledby="title description">
+  <title id="title">Arquitetura do Sinaliza</title>
+  <desc id="description">A landing encaminha para a PWA, que utiliza Supabase, MediaPipe no navegador e um service worker com fallback offline.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1l5 3-5 3" fill="none" stroke="#35c9e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="440" height="474" rx="24" fill="#0b1020"/>
+  <rect x=".5" y=".5" width="439" height="473" rx="23.5" fill="none" stroke="#36415d"/>
+  <g fill="none" stroke="#35c9e8" stroke-width="2.2" stroke-linecap="round">
+    <path d="M220 94v29" marker-end="url(#arrow)"/>
+    <path d="M220 193v17H42v202"/>
+    <path d="M42 260h29" marker-end="url(#arrow)"/>
+    <path d="M42 336h29" marker-end="url(#arrow)"/>
+    <path d="M42 412h29" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#35c9e8">
+    <circle cx="42" cy="260" r="3"/>
+    <circle cx="42" cy="336" r="3"/>
+    <circle cx="42" cy="412" r="3"/>
+  </g>
+  <g fill="#10172b" stroke="#6957e8">
+    <rect x="30" y="25" width="380" height="69" rx="13"/>
+    <rect x="75" y="229" width="335" height="62" rx="12"/>
+    <rect x="75" y="305" width="335" height="62" rx="12"/>
+    <rect x="75" y="381" width="335" height="62" rx="12"/>
+  </g>
+  <rect x="30" y="124" width="380" height="69" rx="13" fill="#151f38" stroke="#35c9e8"/>
+  <g font-family="system-ui, sans-serif">
+    <g fill="#f4f6fc" font-size="25" font-weight="650">
+      <text x="51" y="55">Landing cinematográfica</text>
+      <text x="51" y="154">PWA de aprendizagem</text>
+      <text x="95" y="255">Supabase</text>
+      <text x="95" y="331">MediaPipe</text>
+      <text x="95" y="407">Service worker</text>
+    </g>
+    <g fill="#a7b1c8" font-size="20">
+      <text x="51" y="81">Next.js + Three.js</text>
+      <text x="51" y="180">Next.js</text>
+      <text x="95" y="278">Auth · PostgreSQL · RLS</text>
+      <text x="95" y="354">Processamento no navegador</text>
+      <text x="95" y="430">Fallback offline</text>
+    </g>
+  </g>
+</svg>
