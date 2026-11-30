@@ -6,20 +6,33 @@
   </picture>
 </p>
 
+<p align="center">
+  <img src="docs/assets/readme/banner-constelacao.svg" alt="" width="960" />
+</p>
+
 <h1 align="center">Aprender Libras. Praticar. Evoluir.</h1>
 
 <p align="center">
-  <strong>Uma plataforma de aprendizagem de Libras que une trilhas educacionais, prática guiada e experimentação tecnológica responsável.</strong>
+  Uma plataforma de aprendizagem de Libras com trilhas educacionais, prática guiada e um laboratório experimental de visão computacional.
 </p>
 
 <p align="center">
-  HackBrasil 2026 · Trilha Acesso à educação · MVP em produção
+  <strong>HackBrasil 2026 · Trilha Acesso à educação</strong>
 </p>
 
 <p align="center">
-  <a href="https://sinaliza-eta.vercel.app/">Landing</a> ·
-  <a href="https://sinaliza-pwa.vercel.app/">Plataforma</a>
+  <strong><a href="https://sinaliza-eta.vercel.app/">Landing</a> · <a href="https://sinaliza-pwa.vercel.app/">Plataforma</a> · <a href="https://youtu.be/W68F_DgpadM">Vídeo oficial</a></strong>
 </p>
+
+## Vídeo oficial
+
+<p align="center">
+  <a href="https://youtu.be/W68F_DgpadM"><img src="docs/assets/readme/thumbnail-d-constellation.jpg" alt="Assistir ao vídeo oficial do Sinaliza no YouTube" width="720" /></a>
+</p>
+
+Apresentação submetida ao HackBrasil em 30/11/2026. [Assistir no YouTube](https://youtu.be/W68F_DgpadM).
+
+[Estado do MVP](#estado-atual-do-mvp) · [Arquitetura](#arquitetura-e-tecnologias) · [Execução local](#execução-local) · [Homologação](#qualidade-e-release-de-28112026)
 
 ## Acesso rápido para avaliação
 
@@ -65,11 +78,21 @@ Nesta release, as trilhas possuem estrutura de módulos e lições implementada,
 
 ## Demonstração visual
 
+### Pôster da landing cinematográfica
+
+![Pôster cinematográfico da landing do Sinaliza](apps/landing/public/experience-v4/cinematic-poster.webp)
+
+Arte editorial da narrativa em cinco atos.
+
+### Painel e laboratório da PWA
+
 ![Painel inicial da plataforma Sinaliza em desktop](apps/landing/public/experience-v4/learning/dashboard.webp)
+
+O painel reúne atalhos para as trilhas, a prática e os demais recursos da plataforma.
 
 ![Laboratório experimental de mãos do Sinaliza em desktop](apps/landing/public/experience-v4/practice/lab.webp)
 
-As imagens acima são capturas reais já versionadas na landing. Elas representam o estado visual da release publicada.
+O laboratório exibe pontos de referência das mãos detectados no navegador.
 
 ## Estado atual do MVP
 
@@ -107,13 +130,11 @@ A Biblioteca Cultural publicada nesta release contém dois registros disponibili
 
 O repositório é um monorepo organizado por diretórios, sem workspaces npm ou Turborepo. Cada aplicação possui `package.json` e lockfile próprios e é publicada como projeto independente na Vercel.
 
-```mermaid
-flowchart LR
-  Landing["Landing cinematográfica<br/>Next.js + Three.js"] --> PWA["PWA de aprendizagem<br/>Next.js + Supabase"]
-  PWA --> Supabase["Supabase<br/>Auth + PostgreSQL + RLS"]
-  PWA --> CV["Visão computacional local<br/>MediaPipe no navegador"]
-  PWA --> SW["Service worker<br/>fallback offline"]
-```
+<p align="center">
+  <img src="docs/assets/readme/arquitetura.svg" alt="Fluxo da landing para a PWA, que usa Supabase, MediaPipe local e um service worker" width="440" />
+</p>
+
+A landing encaminha o visitante para a PWA. A plataforma usa Supabase para autenticação e dados com RLS, MediaPipe para processamento local no navegador e um service worker para oferecer uma página de contingência offline.
 
 | Camada | Tecnologias e responsabilidades |
 | --- | --- |
@@ -218,7 +239,7 @@ cd apps/pwa
 cp .env.example .env.local
 ```
 
-As variáveis públicas documentadas são:
+Variáveis de ambiente documentadas para a PWA:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
@@ -277,7 +298,8 @@ npm run test:e2e
 
 ## Qualidade e release de 28/11/2026
 
-Resultados registrados na release homologada do HackBrasil 2026:
+> [!NOTE]
+> Registro da homologação técnica de **28/11/2026** para o HackBrasil 2026. A validação especializada dos conteúdos pedagógicos segue em preparação.
 
 | Verificação | Resultado |
 | --- | --- |
